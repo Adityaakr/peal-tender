@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "installCommand": "git config --global url.\"https://github.com/\".insteadOf \"ssh://git@github.com/\" && npm ci",
   "buildCommand": "npm run dashboard:build",
   "outputDirectory": "apps/dashboard/dist",

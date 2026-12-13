@@ -6,8 +6,9 @@ Live: **https://peal-tender.08quant.workers.dev**
 
 The Vercel project (`peal-tender.vercel.app`) is paused, so the dashboard also runs
 as a Cloudflare Worker named `peal-tender` on the free workers.dev subdomain.
-[`vercel.json`](../vercel.json) is unchanged, so Vercel keeps working if it is
-turned back on.
+[`vercel.json`](../vercel.json) keeps its build settings but sets
+`"git": {"deploymentEnabled": false}`, so pushes no longer build on Vercel. Remove
+that line to deploy there again.
 
 | File | What it does |
 | --- | --- |
