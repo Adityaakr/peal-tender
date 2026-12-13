@@ -14,11 +14,14 @@ that line to deploy there again.
 | --- | --- |
 | [`wrangler.jsonc`](../wrangler.jsonc) | Worker config: serves `apps/dashboard/dist` as static assets with single-page-app fallback (so `/judge` works) |
 | [`cloudflare/worker.js`](../cloudflare/worker.js) | Runs only for `/api/qore/*` and forwards to `api-testnet.qore.host` (REST) and `rpc-testnet.qore.host` (CometBFT RPC), like `vercel.json`'s rewrites |
-| [`cloudflare/_headers`](../cloudflare/_headers) | The same security headers and CSP as `vercel.json` |
+| [`cloudflare/_headers`](../cloudflare/_headers) | The same security headers and CSP as `vercel.json` for static files; the Worker sets them on proxied responses |
 
-To redeploy, run this from the repo root after `npm ci`, logged in with `npx wrangler login`:
+To redeploy, run this from the repo root, logged in with `npx wrangler login`. The
+rewrite fetches the `qore-pq-kit` git dependency over https, as CI does:
 
 ```sh
+git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+npm ci
 npm run deploy:cf
 ```
 
