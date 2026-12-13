@@ -25,6 +25,7 @@
     "flatten": "sh audits/flatten.sh",
     "dashboard": "vite apps/dashboard",
     "dashboard:build": "vite build apps/dashboard",
+    "deploy:cf": "npm run dashboard:build && cp cloudflare/_headers apps/dashboard/dist/_headers && npx wrangler@4 deploy",
     "snapshot": "forge test --match-contract GasTest",
     "e2e:local": "forge build && tsx scripts/v2/e2e-local.ts",
     "demo:local": "forge build && tsx scripts/v2/e2e-local.ts --keep",
